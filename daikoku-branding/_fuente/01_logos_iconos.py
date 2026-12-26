@@ -1,32 +1,23 @@
-from kit import *; import pathops,subprocess,zipfile,struct
+from marca import *; import pathops
 T=[]
-V={'color-oscuro':('#FFFFFF','#C6FF34','#000000'),'color-claro':('#000000','#7F3AED','#FFFFFF'),'color-violeta':('#FFFFFF','#C6FF34','#7F3AED'),
-'una-tinta-negro':('#000000','#000000','#FFFFFF'),'una-tinta-blanco':('#FFFFFF','#FFFFFF','#000000'),'una-tinta-violeta':('#7F3AED','#7F3AED','#FFFFFF')}
-def vertical(c,p):
-    k=1.7; dx=(4059.4-1000*k)/2
-    return iso(c,p,k,dx,0)+[(mover(NOMBRE,1,-1190,2050),c),(mover(AGENCY,1,-1188+(4059.4-1251.3)/2,2110),c)]
-CAJA['vertical']=(0,0,4059.4,3175)
-def descriptor(c,p):
-    s='Comunicación, marketing y negocios'; _,a=texto(s,0,0,100,'medio'); cu=100*4059.4/a
-    d,_=texto(s,1190,1000-0,cu,'medio'); return iso(c,p)+[(mover(NOMBRE),c),(d,c)]
-CAJA['descriptor']=(0,-11,5249.4,1072)
-F={'01_principal':('principal',principal),'02_vertical':('vertical',vertical),'03_descriptor':('descriptor',descriptor),
-'04_nombre':('logotipo',lambda c,p:[(mover(LOGOTIPO),c)]),'05_isotipo':('isotipo',iso)}
-for car,(cj,fn) in F.items():
-    for v,(c,p,f) in V.items():
-        if car=='04_nombre' and v.startswith('color-violeta'): continue
-        b=f'02_logo/{car}/daikoku_{cj}_{v}'; caja=CAJA[cj]; cap=fn(c,p)
-        s=escribir(b+'.svg',svg(cap,caja)); mmw=100 if cj!='isotipo' else 40; k=mmw/caja[2]
+V={'color-oscuro':(B,O,N),'color-claro':(N,OV,WA),'una-tinta-negro':(N,N,B),'una-tinta-blanco':(B,B,N),'una-tinta-oro':(O,O,N)}
+def exporta(carp,nom,cj,fn):
+    for v,(c,p_,f) in V.items():
+        b=f'02_logo/{carp}/daikoku_{nom}_{v}'; caja=CAJA[cj]; cap=fn(c,p_)
+        s=escribir(b+'.svg',svg(cap,caja)); mmw=40 if cj=='simbolo' else 60 if cj=='vertical' else 100; k=mmw/caja[2]
         pdf(b+'_cmyk.pdf',[(cap,(mmw,caja[3]*k),0,k,(caja[0],caja[1]))])
-        w=2400 if cj!='isotipo' else 1200; h=round(w*caja[3]/caja[2])
-        T.append(dict(html=s,out=os.path.join(RAIZ,b+'.png'),w=w,h=h,alfa=1))
-        fx=caja[2]*.14; cc=(caja[0]-fx,caja[1]-fx,caja[2]+2*fx,caja[3]+2*fx)
-        if v in('color-oscuro','color-claro','color-violeta'):
-            s=escribir(f'_fuente/tmp/{cj}_{v}_f.svg',svg(cap,cc,fondo=f)); T.append(dict(html=s,out=os.path.join(RAIZ,b+'_con-fondo.png'),w=w,h=round(w*cc[3]/cc[2])))
-# avatar y favicon
-for n,(f,c,p) in {'negro':('#000000','#FFFFFF','#C6FF34'),'violeta':('#7F3AED','#FFFFFF','#C6FF34')}.items():
-    s=escribir(f'02_logo/06_avatar-y-favicon/daikoku_avatar_{n}.svg',svg(iso(c,p,.52,240,240),(0,0,1000,1000),fondo=f)); T.append(dict(html=s,out=s[:-3]+'png',w=1080,h=1080))
-s=escribir('02_logo/06_avatar-y-favicon/favicon.svg',svg(iso('#FFFFFF','#C6FF34',.76,120,120),(0,0,1000,1000),fondo='#000000'))
+        w=1200 if cj in('simbolo','vertical') else 2400; T.append(dict(html=s,out=os.path.join(RAIZ,b+'.png'),w=w,h=round(w*caja[3]/caja[2]),alfa=1))
+        if v[:5]=='color':
+            fx=caja[2]*.12; cc=(caja[0]-fx,caja[1]-fx,caja[2]+2*fx,caja[3]+2*fx); s=escribir(f'_fuente/tmp/{nom}_{v}_f.svg',svg(cap,cc,fondo=f)); T.append(dict(html=s,out=os.path.join(RAIZ,b+'_con-fondo.png'),w=w,h=round(w*cc[3]/cc[2])))
+for i,(n,fn) in enumerate(VERS.items(),1): exporta(f'{i:02d}_{n}',n,n,fn)
+import unicodedata
+lim=lambda s:unicodedata.normalize('NFD',s).encode('ascii','ignore').decode().lower()
+for n,(p1,p2) in NICHOS.items():
+    for v,(c,q,f) in {'sobre-negro':(B,O,N),'sobre-claro':(N,OV,WA),'una-tinta-negro':(N,N,p1)}.items():
+        cj=CAJA['nicho']; cap=nicho(n,c,q); b=f'08_nichos/{lim(n)}/daikoku_{lim(n)}_logo_{v}'; s=escribir(b+'.svg',svg(cap,cj)); T.append(dict(html=s,out=os.path.join(RAIZ,b+'.png'),w=2400,h=492,alfa=1)); pdf(b+'_cmyk.pdf',[(cap,(100,20.5),0,100/5249.4,(0,-11))])
+for n,(f,c,p_) in {'negro':(N,B,O),'washi':(WA,N,OV)}.items():
+    s=escribir(f'02_logo/07_avatar-y-favicon/daikoku_avatar_{n}.svg',svg(iso(c,p_,.52,240,240),(0,0,1000,1000),fondo=f)); T.append(dict(html=s,out=s[:-3]+'png',w=1080,h=1080))
+s=escribir('02_logo/07_avatar-y-favicon/favicon.svg',svg(iso(B,O,.80,100,100),(0,0,1000,1000),fondo=N))
 for q in(16,32,180,512): T.append(dict(html=s,out=s[:-4]+f'-{q}.png',w=q,h=q))
 # ---------- iconos: dos mitades separadas por el corte de 124 y un núcleo de color
 P=lambda *ds:' '.join(ds)
@@ -63,8 +54,6 @@ I={
 '11-investigacion':(menos(cir(430,430,430),cir(430,430,270)),'M680 790L790 680L1000 890L890 1000Z'),
 '12-anuncio':('M0 330H438V670H0Z M562 270L860 60V940L562 730Z','M922 380H1010V620H922Z'),
 }
-import re as _re
-web=open('/dev/null').read()
 ic3=('M438 3.9A500 500 0 0 0 3.9 438L191.2 438A315 315 0 0 1 438 191.2Z M562 3.9A500 500 0 0 1 996.1 438L808.8 438A315 315 0 0 0 562 191.2Z M562 996.1A500 500 0 0 0 996.1 562L808.8 562A315 315 0 0 1 562 808.8Z M438 996.1A500 500 0 0 1 3.9 562L191.2 562A315 315 0 0 0 438 808.8Z',cir(500,500,190))
 ICON={}
 for n,a in I.items():
@@ -73,26 +62,20 @@ for n,a in I.items():
     ICON[n]=corte(*a,vert=vert,aire=62 if n[0]=='s' else 124)
 json.dump(ICON,open('tmp/iconos.json','w'))
 for n,(b,c) in ICON.items():
-    for v,(x,y) in {'claro':('#000000','#7F3AED'),'oscuro':('#FFFFFF','#C6FF34'),'una-tinta':('#000000','#000000')}.items():
+    for v,(x,y) in {'claro':(N,OV),'oscuro':(B,O),'una-tinta':('#000000','#000000')}.items():
         escribir(f'05_recursos/iconos/{v}/daikoku_icono_{n}_{v}.svg',svg([(b,x),(c,y)],(-40,-40,1080,1080)))
-# patrones: el corte repetido, un solo módulo en lima
-def patron(f,c,p,acento,n=6,m=6):
-    L=[]
-    for j in range(m):
-        for i in range(n):
-            x,y=i*1124,j*1124; L+= [(mover(BLOQUES,1,x,y),c),(mover(PUNTA,1,x,y),acento if (i,j)==(3,2) else p)]
-    return L
-for n,a in {'negro':('#000000','#1B1B1F','#1B1B1F','#C6FF34'),'violeta':('#7F3AED','#6D2BDA','#6D2BDA','#C6FF34'),'claro':('#FFFFFF','#F2F1F6','#F2F1F6','#7F3AED')}.items():
-    s=escribir(f'05_recursos/patron/daikoku_patron_{n}.svg',svg(patron(*a),(-62,-62,6744,6744),fondo=a[0])); T.append(dict(html=s,out=s[:-3]+'png',w=2000,h=2000))
+def dentro(cap,w,h): return cap
+for n,(f,c) in {'negro':(N,'#17150F'),'washi':(WA,'#E6DECB')}.items():
+    s=escribir(f'05_recursos/patron/daikoku_seigaiha_{n}.svg',svg(seigaiha(2000,2000,250,c,f),(0,0,2000,2000),fondo=f)); T.append(dict(html=s,out=s[:-3]+'png',w=2000,h=2000))
+for n,(ti,pa) in {'bermellon':(BE,WA),'una-tinta-negro':(N,B)}.items():
+    s=escribir(f'05_recursos/sello/daikoku_sello_{n}.svg',svg(sello(0,0,1000,ti,pa),(0,0,700,1000))); T.append(dict(html=s,out=s[:-3]+'png',w=700,h=1000,alfa=1)); pdf(f'05_recursos/sello/daikoku_sello_{n}_cmyk.pdf',[(sello(0,0,1000,ti,pa),(14,20),0,.02,(0,0))])
+s_='<body style="margin:0;background:#777;display:grid;grid-template-columns:repeat(6,250px);gap:8px;padding:8px;font:11px Arial">'
+g=lambda q,f,w=210:f'<div style="background:{f};padding:20px"><img src="{RAIZ}/{q}" style="width:{w}px"></div>'
+for i,n in enumerate(VERS,1):
+    s_+=g(f'02_logo/{i:02d}_{n}/daikoku_{n}_color-oscuro.svg',N)+g(f'02_logo/{i:02d}_{n}/daikoku_{n}_color-claro.svg',WA)
+for n,(a_,b_) in NICHOS.items(): s_+=g(f'08_nichos/{lim(n)}/daikoku_{lim(n)}_logo_sobre-negro.svg',N)+g(f'08_nichos/{lim(n)}/daikoku_{lim(n)}_logo_una-tinta-negro.svg',a_)
+for n in('negro','washi'): s_+=g(f'05_recursos/patron/daikoku_seigaiha_{n}.svg',N)
+s_+=g('05_recursos/sello/daikoku_sello_bermellon.svg',WA,120)
+for n in list(ICON)[:9]: s_+=g(f'05_recursos/iconos/claro/daikoku_icono_{n}_claro.svg',B,90)
+c_=escribir('_fuente/tmp/control.html',s_); T.append(dict(html=c_,out=AQUI+'/tmp/control.png',w=1560,h=1500))
 json.dump(T,open('tmp/t1.json','w'))
-if __name__=='__main__':
-    # hoja de control
-    g=lambda s,w:f'<img src="{s}" style="width:{w}px">'
-    h='<body style="margin:0;background:#888;display:grid;grid-template-columns:repeat(5,300px);gap:12px;padding:12px">'
-    for car,(cj,_) in F.items():
-        for v,f in (('color-oscuro','#000'),('color-claro','#fff'),('color-violeta','#7F3AED')):
-            q=f'../../02_logo/{car}/daikoku_{cj}_{v}.svg'
-            if os.path.exists('tmp/'+q): h+=f'<div style="background:{f};padding:30px">{g(q,240)}</div>'
-    for n in ICON: h+=f'<div style="background:#fff;padding:20px;font:12px Arial">{g(f"../../05_recursos/iconos/claro/daikoku_icono_{n}_claro.svg",120)}{g(f"../../05_recursos/iconos/claro/daikoku_icono_{n}_claro.svg",28)}{n}</div>'
-    open('tmp/control.html','w').write(h)
-    T.append(dict(html=AQUI+'/tmp/control.html',out=AQUI+'/tmp/control.png',w=1580,h=1700)); json.dump(T,open('tmp/t1.json','w'))

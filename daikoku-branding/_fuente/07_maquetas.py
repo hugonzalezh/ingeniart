@@ -69,50 +69,59 @@ def trazo(d,k,ox,oy,prof,m,bisel=0):
 VI=RAIZ+'/06_papeleria/vista/daikoku_'; R=math.radians
 if E=='tarjetas':
     mundo((.5,.5,.55),.35); caja(200,200,1,mat('#0B0B0D',.55,bump=.08,esc=2)).location=(0,0,-.5)
-    for i in range(9): lamina(9,5,VI+'tarjeta_1.png',.045,'#7F3AED',(-2.6+.02*(i%3),.4,i*.047),18+(.6*(i%2)))
+    for i in range(9): lamina(9,5,VI+'tarjeta_1.png',.045,'#B08D3E',(-2.6+.02*(i%3),.4,i*.047),18+(.6*(i%2)))
     lamina(9,5,VI+'tarjeta_2.png',.045,'#FFFFFF',(4.6,-3.0,0),18); lamina(9,5,VI+'tarjeta_2.png',.045,'#FFFFFF',(4.55,-3.05,.047),19)
     luz((-10,12,14),(0,0,0),2600,9); luz((14,2,8),(2,0,0),700,4,'#FFFFFF'); cam((3.6,-17,16.5),(1.3,-1.2,0),50,5,(0,-1,0))
 if E=='papeleria':
-    mundo((.5,.5,.55),.45); caja(400,400,1,mat('#7F3AED',.7)).location=(0,0,-.5)
+    mundo((.5,.5,.55),.45); caja(400,400,1,mat('#CFC6B2',.8,bump=.05,esc=3)).location=(0,0,-.5)
     lamina(22,31,VI+'carpeta-abierta.png',.12,'#000000',(-19,3,0),0)
     # frente de la carpeta: mitad derecha del arte
     for o in [a for a in s.objects if a.type=='MESH' and a.data.uv_layers]:
         u=o.data.uv_layers[0]
         for i,a in enumerate([(.5,0),(1,0),(1,1),(.5,1)]): u.data[i].uv=a
-    lamina(21,29.7,VI+'hoja-A4_1.png',.03,'#FFFFFF',(7.5,2.5,0),0); lamina(22,11,VI+'sobre-DL_2.png',.06,'#2A1166',(28.5,12,0),90)
-    lamina(9,5,VI+'tarjeta_2.png',.05,'#FFFFFF',(11,-3.5,.05),0); lamina(9,5,VI+'tarjeta_1.png',.05,'#000000',(11,-9.3,.05),0); lamina(14.8,10.5,VI+'tarjeta-gracias_1.png',.05,'#C6FF34',(30.4,-7.5,0),0)
-    luz((-34,34,40),(0,0,0),30000,14); cam((2.6,-10,86),(2.6,1.3,0),42)
+    lamina(21,29.7,VI+'hoja-A4_1.png',.03,'#FFFFFF',(7.5,2.5,0),0); lamina(22,11,VI+'sobre-DL_2.png',.06,'#000000',(28.5,12,0),90)
+    lamina(9,5,VI+'tarjeta_2.png',.05,'#FFFFFF',(10,1.2,.05),0); lamina(9,5,VI+'tarjeta_1.png',.05,'#000000',(10,-4.8,.05),0); lamina(14.8,10.5,VI+'tarjeta-gracias_1.png',.05,'#F4EFE4',(30.4,-7.5,0),0)
+    luz((-34,34,40),(0,0,0),46000,20); cam((2.6,-10,86),(2.6,1.3,0),42)
 if E=='rotulo':
-    mundo((.10,.12,.2),.35); pared=caja(24,.4,14,mat('#4A4753',.85,bump=.35,esc=3)); pared.location=(0,.2,4)
+    mundo((.16,.14,.12),.35); pared=caja(24,.4,14,mat('#4B4740',.85,bump=.35,esc=3)); pared.location=(0,.2,4)
     caja(24,10,.3,mat('#1A1A1D',.35,bump=.2,esc=5,sp=.5)).location=(0,-5,-3.0)
     k=.00165; g=[]
-    for d,c,e in ((BLOQUES,'#FFFFFF',.95),(PUNTA,'#C6FF34',.95),(NOMBRE,'#FFFFFF',.95),(AGENCY,'#FFFFFF',.95)):
+    for d,c,e in ((BLOQUES,'#FFFFFF',.95),(PUNTA,'#D4AF5A',.95),(NOMBRE,'#FFFFFF',.95),(AGENCY,'#D4AF5A',.95)):
         a=trazo(d,k,-2625,-500,.14,mat('#101012',.4)); b=trazo(d,k,-2625,-500,.012,mat(c,.5,em=e))
         for o,y in((a,-.22),(b,-.31)): o.rotation_euler=(R(90),0,0); o.location=(0,y,1.6)
-        h=trazo(d,k,-2625,-500,.01,mat(c if c!='#FFFFFF' else '#B79BF5',.5,em=9.0)); h.rotation_euler=(R(90),0,0); h.location=(0,-.12,1.6)
-    luz((-7,-8,9),(0,0,1),420,5,'#A9B4FF'); cam((-4.6,-11.2,-.6),(-.15,0,1.25),40)
+        h=trazo(d,k,-2625,-500,.01,mat('#FFD9A0' if c=='#FFFFFF' else '#E0A93C',.5,em=6.0)); h.rotation_euler=(R(90),0,0); h.location=(0,-.12,1.6)
+    luz((-7,-8,9),(0,0,1),420,5,'#FFE9CC'); cam((-4.6,-11.2,-.6),(-.15,0,1.25),40)
 if E=='valla':
     n=w.node_tree; bg=n.nodes['Background']; co=n.nodes.new('ShaderNodeTexCoord'); se=n.nodes.new('ShaderNodeSeparateXYZ'); ra=n.nodes.new('ShaderNodeValToRGB'); n.links.new(co.outputs['Generated'],se.inputs[0]); n.links.new(se.outputs[2],ra.inputs[0]); n.links.new(ra.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=1
-    ra.color_ramp.elements[0].position=0; ra.color_ramp.elements[0].color=(*L3('#C58FD8'),1); ra.color_ramp.elements[1].position=.62; ra.color_ramp.elements[1].color=(*L3('#1B1440'),1); a=ra.color_ramp.elements.new(.22); a.color=(*L3('#6B4BB5'),1)
+    ra.color_ramp.elements[0].position=0; ra.color_ramp.elements[0].color=(*L3('#E9B27C'),1); ra.color_ramp.elements[1].position=.62; ra.color_ramp.elements[1].color=(*L3('#0F1420'),1); a=ra.color_ramp.elements.new(.22); a.color=(*L3('#6F5A5E'),1)
     caja(300,300,1,mat('#101014',.9,bump=.3,esc=.6)).location=(0,0,-.5)
     me=mat('#0E0E10',.5)
-    q=lamina(12,4,VI+'lona-3x1m_escala-1-10.png',.18,'#0E0E10',(0,0,0),0,em=.5); q.rotation_euler=(R(90),0,0); q.location=(0,0,7.2)
+    q=lamina(12,6,VI+'valla-8x4m_escala-1-40.png',.18,'#0E0E10',(0,0,0),0,em=.5); q.rotation_euler=(R(90),0,0); q.location=(0,0,8.2)
     for x in(-3.6,3.6): caja(.32,.32,7,me).location=(x,.35,3.0)
     caja(12.2,.6,.12,me).location=(0,-.4,5.05)
     for x in(-4.5,-1.5,1.5,4.5): caja(.05,1.3,.05,me).location=(x,-.7,5.0); luz((x,-1.5,4.95),(x,0,7.4),14,.35)
     import random; random.seed(3)
     for i in range(46):
-        h=random.uniform(2,7); caja(random.uniform(4,9),4,h,mat('#0D0A1C',.9)).location=(-110+i*5,random.uniform(55,75),h/2)
-    luz((-20,-30,25),(0,0,5),2500,15,'#B9A6FF'); cam((-5.6,-14.5,1.5),(.2,0,5.7),30)
+        h=random.uniform(2,7); caja(random.uniform(4,9),4,h,mat('#0C0B0D',.9)).location=(-110+i*5,random.uniform(55,75),h/2)
+    luz((-20,-30,25),(0,0,5),2500,15,'#FFD9B0'); cam((-5.6,-15.5,1.5),(.2,0,6.3),28)
 if E=='celular':
-    mundo((.5,.5,.55),.4); caja(200,200,1,mat('#C6FF34',.75)).location=(0,0,-.5)
+    mundo((.5,.5,.55),.4); caja(200,200,1,mat('#D8CFBB',.8,bump=.05,esc=2)).location=(0,0,-.5)
     c=caja(7.4,15.9,.8,mat('#08080A',.25,sp=.6),.38)
     import bmesh
     W,H,rr=6.95,15.04,.75; P=[]
     for cx,cy,a0 in((W/2-rr,H/2-rr,0),(-W/2+rr,H/2-rr,90),(-W/2+rr,-H/2+rr,180),(W/2-rr,-H/2+rr,270)):
         for i in range(13): a=R(a0+i*7.5); P.append((cx+rr*math.cos(a),cy+rr*math.sin(a),.404))
-    a=malla(P,[tuple(range(len(P)))],mat(img=AQUI+'/tmp/pantalla.png' if os.path.exists(AQUI+'/tmp/pantalla.png') else RAIZ+'/_fuente/tmp/pantalla.png',ru=.5,em=.75,sp=.1),[(x/W+.5,y/H+.5) for x,y,_ in P])
+    a=malla(P,[tuple(range(len(P)))],mat(img=RAIZ+'/_fuente/tmp/pantalla.png',ru=.5,em=.75,sp=.1),[(x/W+.5,y/H+.5) for x,y,_ in P])
     p=bpy.data.objects.new('p',None); s.collection.objects.link(p); c.parent=p;a.parent=p; p.location=(0,0,.55); p.rotation_euler=(R(0),R(0),R(-24))
     luz((-12,10,16),(0,0,0),2600,5); cam((0,-15.5,25.5),(0,-.45,0),50)
+if E=='caja':
+    mundo((.5,.5,.52),.45); caja(300,300,1,mat('#CFC6B2',.8,bump=.05,esc=2)).location=(0,0,-.5)
+    c=caja(30,22,8,mat('#0A0A0A',.55),.12); c.location=(0,0,4)
+    a=malla([(-14.9,-10.9,8.01),(14.9,-10.9,8.01),(14.9,10.9,8.01),(-14.9,10.9,8.01)],[(0,1,2,3)],mat(img=VI+'caja-M-tapa_300x220mm.png',ru=.5),[(0,0),(1,0),(1,1),(0,1)])
+    p=bpy.data.objects.new('p',None); s.collection.objects.link(p)
+    n=trazo(LOGOTIPO,.0024,-2220,-362,.01,mat('#FFFFFF',.5)); n.rotation_euler=(R(90),0,0); n.location=(0,-11.02,4)
+    for o in(c,a,n): o.parent=p
+    p.rotation_euler=(0,0,R(24)); lamina(14.8,10.5,VI+'tarjeta-gracias_1.png',.05,'#F4EFE4',(27,-6,0),12)
+    luz((-24,18,34),(0,0,0),26000,9); luz((26,-26,20),(0,0,3),4500,8); cam((9,-54,48),(6.5,-1,1),50)
 s.render.filepath=f'{RAIZ}/11_maquetas/daikoku_maqueta_{E}.jpg'; s.render.image_settings.file_format='JPEG'; s.render.image_settings.quality=93
 bpy.ops.render.render(write_still=True)

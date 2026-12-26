@@ -1,10 +1,10 @@
-# 30 posts: textos listos para publicar
+# 36 posts: textos listos para publicar
 
 ## 01. manifiesto
 
 La fortuna se trabaja.
 
-Somos Daikoku, agencia de comunicación, marketing y negocios en Portoviejo. No creemos en golpes de suerte. Creemos en escuchar, definir, hacer y contar, todos los meses.
+Somos Daikoku, agencia de marketing, publicidad y negocios en Portoviejo. No creemos en golpes de suerte. Creemos en escuchar, definir, hacer y contar, todos los meses.
 
 ¿Qué quieres lograr este año? Escríbenos y lo conversamos.
 
@@ -12,7 +12,7 @@ Somos Daikoku, agencia de comunicación, marketing y negocios en Portoviejo. No 
 
 Nuestro logo tiene cinco piezas.
 
-Cuatro son los servicios: marketing digital, branding, publicidad pagada y producción gráfica. La quinta, la que sube en verde lima, es tu empresa.
+Cuatro son los servicios: marketing digital, branding, publicidad pagada y producción gráfica. La quinta, la cima dorada, es tu empresa.
 
 Sin ella, las otras cuatro no arman nada.
 
@@ -140,7 +140,7 @@ Aceptamos una sola empresa por nicho en cada ciudad. Escríbenos con el nombre d
 
 ## 18. 30-segundos-4-horas
 
-El cuadrito lima es un Reel de 30 segundos. El resto es una jornada de grabación de hasta 4 horas.
+El cuadrito dorado es un Reel de 30 segundos. El resto es una jornada de grabación de hasta 4 horas.
 
 Está a escala: 1 a 480.
 
@@ -224,7 +224,7 @@ No es por ahorrarnos trabajo: es que el rumbo se acuerda antes de diseñar. Cuan
 
 Se trabaja en Portoviejo.
 
-La nueva agencia de la ciudad: marketing digital, branding, publicidad pagada y producción gráfica, con un solo equipo.
+Marketing digital, branding, publicidad pagada y producción gráfica, con un solo equipo.
 
 Si tu empresa está en Manabí, nos queda cerca una reunión.
 
@@ -235,3 +235,51 @@ Si tu empresa está en Manabí, nos queda cerca una reunión.
 No «crecer». Algo que se pueda contar: abrir otro local, llenar los martes, vender un producto nuevo.
 
 Escríbelo en los comentarios. Leemos todos.
+
+## 31. nicho-gastronomia
+
+Gastronomía: un solo restaurante. Uno por ciudad.
+
+Tomamos una empresa por nicho y trabajamos para que la gente vuelva un martes. Si entras tú, no entra tu competencia.
+
+¿El lugar de gastronomía está libre en tu ciudad? Escríbenos.
+
+## 32. nicho-salud
+
+Salud: una sola clínica. Uno por ciudad.
+
+Tomamos una empresa por nicho y trabajamos para que el paciente te encuentre antes que al buscador. Si entras tú, no entra tu competencia.
+
+¿El lugar de salud está libre en tu ciudad? Escríbenos.
+
+## 33. nicho-construccion
+
+Construcción: una sola constructora. Uno por ciudad.
+
+Tomamos una empresa por nicho y trabajamos para que pidan tu cotización por tus obras. Si entras tú, no entra tu competencia.
+
+¿El lugar de construcción está libre en tu ciudad? Escríbenos.
+
+## 34. nicho-moda
+
+Moda: una sola tienda. Uno por ciudad.
+
+Tomamos una empresa por nicho y trabajamos para que el probador se llene. Si entras tú, no entra tu competencia.
+
+¿El lugar de moda está libre en tu ciudad? Escríbenos.
+
+## 35. nicho-belleza
+
+Belleza: un solo salón. Uno por ciudad.
+
+Tomamos una empresa por nicho y trabajamos para que la agenda se llene con anticipación. Si entras tú, no entra tu competencia.
+
+¿El lugar de belleza está libre en tu ciudad? Escríbenos.
+
+## 36. nicho-educacion
+
+Educación: un solo instituto. Uno por ciudad.
+
+Tomamos una empresa por nicho y trabajamos para que la matrícula no dependa de enero. Si entras tú, no entra tu competencia.
+
+¿El lugar de educación está libre en tu ciudad? Escríbenos.

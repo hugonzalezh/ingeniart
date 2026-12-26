@@ -1,2 +1,6 @@
 _fuente/tmp/
 __pycache__/
+# datos internos: el repositorio es público
+01_estrategia/
+09_ventas/
+_fuente/11_ventas.py

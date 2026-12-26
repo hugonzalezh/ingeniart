@@ -1,0 +1,24 @@
+:root{
+  --dk-negro: #000000;
+  --dk-washi: #F4EFE4;
+  --dk-oro: #D4AF5A;
+  --dk-oro-viejo: #9C7726;
+  --dk-bermellon: #E34234;
+  --dk-carbon: #141414;
+  --dk-blanco: #FFFFFF;
+  --dk-texto-secundario: #5C564A;
+  --dk-nicho-gastronomia: #FF7A1A;
+  --dk-nicho-gastronomia-2: #FFE3C2;
+  --dk-nicho-salud: #1FD3A0;
+  --dk-nicho-salud-2: #0A4D68;
+  --dk-nicho-construccion: #2F80ED;
+  --dk-nicho-construccion-2: #DDE8F7;
+  --dk-nicho-moda: #FF3D9A;
+  --dk-nicho-moda-2: #FFD1E6;
+  --dk-nicho-belleza: #CD82FF;
+  --dk-nicho-belleza-2: #F3D5C0;
+  --dk-nicho-educacion: #FFD60A;
+  --dk-nicho-educacion-2: #1D3557;
+  --dk-titulo: 'Inter Tight', Arial, sans-serif; /* 600, -0.02em, 0.96 */
+  --dk-texto: 'Inter', Arial, sans-serif; /* 400, 0, 1.32 */
+}

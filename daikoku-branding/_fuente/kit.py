@@ -7,21 +7,25 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.svgLib.path import parse_path
 from trazos import *
 AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(AQUI)
-C=dict(negro='#000000',violeta='#7F3AED',profundo='#2A1166',lima='#C6FF34',gris='#F2F1F6',texto='#5E5E66',blanco='#FFFFFF')
-# CMYK de partida: se confirma con la prueba de la imprenta
-CMYK={'#000000':(40,30,30,100),'#7F3AED':(70,80,0,0),'#2A1166':(100,100,15,25),'#C6FF34':(28,0,92,0),'#F2F1F6':(4,4,0,0),'#5E5E66':(20,15,10,65),'#FFFFFF':(0,0,0,0)}
-PESOS=dict(titulo=(84,700),texto=(100,400),medio=(100,600),fuerte=(100,700))
+C=dict(negro='#000000',washi='#F4EFE4',oro='#D4AF5A',oroviejo='#9C7726',bermellon='#E34234',carbon='#141414',blanco='#FFFFFF',texto='#5C564A')
+CMYK={'#000000':(0,0,0,100),'#F4EFE4':(3,4,9,0),'#D4AF5A':(16,28,72,4),'#9C7726':(28,46,100,18),'#E34234':(0,85,80,0),'#141414':(0,0,0,92),'#FFFFFF':(0,0,0,0),'#5C564A':(0,6,18,72)}
+NICHOS={'Gastronomía':('#FF7A1A','#FFE3C2'),'Salud':('#1FD3A0','#0A4D68'),'Construcción':('#2F80ED','#DDE8F7'),'Moda':('#FF3D9A','#FFD1E6'),'Belleza':('#CD82FF','#F3D5C0'),'Educación':('#FFD60A','#1D3557')}
+def _cm(h):
+    r,g,b=[int(h[i:i+2],16)/255 for i in(1,3,5)]; k=1-max(r,g,b); return tuple(round(100*(1-v-k)/(1-k)) for v in(r,g,b))+(round(100*k),)
+for _a in NICHOS.values():
+    for _h in _a: CMYK[_h]=_cm(_h)   # conversión directa: la imprenta la ajusta
+PESOS=dict(titulo=('InterTight',dict(wght=600)),texto=('Inter',dict(opsz=14,wght=400)),medio=('Inter',dict(opsz=14,wght=600)),fuerte=('Inter',dict(opsz=14,wght=700)))
 @functools.lru_cache(None)
 def fuente(p):
-    w,g=PESOS[p]; ruta=f'{AQUI}/fuentes/Archivo-{p}.ttf'
+    fam,ejes=PESOS[p]; ruta=f'{AQUI}/tmp/{fam}-{p}.ttf'
     if not os.path.exists(ruta):
-        f=TTFont(f'{AQUI}/fuentes/Archivo-VF.ttf'); instantiateVariableFont(f,{'wdth':w,'wght':g},inplace=True); f.save(ruta)
+        f=TTFont(f'{AQUI}/fuentes/{fam}-VF.ttf'); instantiateVariableFont(f,ejes,inplace=True); f.save(ruta)
     f=TTFont(ruta)
     kern={}
     return f,f.getGlyphSet(),f.getBestCmap(),f['head'].unitsPerEm
 def _hb(p):
     import uharfbuzz as hb
-    b=hb.Blob.from_file_path(f'{AQUI}/fuentes/Archivo-{p}.ttf'); return hb.Font(hb.Face(b))
+    b=hb.Blob.from_file_path(f'{AQUI}/tmp/{PESOS[p][0]}-{p}.ttf'); return hb.Font(hb.Face(b))
 _hbc={}
 def texto(s,x,y,cuerpo,peso='texto',tr=0,ancla='i'):
     """Devuelve (d, ancho) con el texto en curvas y el kerning de la fuente."""
@@ -50,7 +54,7 @@ def escribir(ruta,s):
     open(ruta,'w' if isinstance(s,str) else 'wb').write(s); return ruta
 # --- logos: lista de capas + caja
 def iso(c,p,k=1,dx=0,dy=0): return [(mover(BLOQUES,k,dx,dy),c),(mover(PUNTA,k,dx,dy),p)]
-def principal(c,p,k=1,dx=0,dy=0): return iso(c,p,k,dx,dy)+[(mover(NOMBRE,k,dx,dy),c),(mover(AGENCY,k,dx,dy),c)]
+def principal(c,p,k=1,dx=0,dy=0): return iso(c,p,k,dx,dy)+[(mover(NOMBRE,k,dx,dy),c),(mover(AGENCY,k,dx,dy),p)]
 CAJA=dict(principal=(0,-11,5249.4,1076),logotipo=(0,0,4440,724),isotipo=(0,0,1000,1000))
 def rect(x,y,w,h): return f'M{x} {y}H{x+w}V{y+h}H{x}Z'
 # --- PDF en CMYK con sangrado
